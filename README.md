@@ -1,4 +1,4 @@
-\# CausalTwin: AI that discovers \*why\* a system is failing
+# CausalTwin: AI that discovers *why* a system is failing
 
 
 
@@ -6,25 +6,25 @@ A causal digital twin that learns a causal graph from sensor data, separates cor
 
 
 
-!\[Dashboard overview](docs/dashboard/1-overview.png)
+![Dashboard overview](docs/dashboard/1-overview.png)
 
-!\[Dashboard details](docs/dashboard/2-details.png)
-
-
-
-\*\*Demo video:\*\* YOUTUBE\_LINK\_HERE  |  \*\*Team:\*\* YOUR\_NAME\_HERE
+![Dashboard details](docs/dashboard/2-details.png)
 
 
 
-\## The problem
+**Demo video:** YOUTUBE_LINK_HERE  |  **Team:** YOUR_NAME_HERE
 
 
 
-Most ML models say \*"failure probability is 91%"\*. They can't say whether changing a sensor would actually help. A variable can correlate strongly with failure and do nothing when you change it, and the reverse. CausalTwin answers: \*"lowering X by N% is predicted to cut failure risk from A% to B%, while changing Z does nothing."\*
+## The problem
 
 
 
-\## What it does
+Most ML models say *"failure probability is 91%"*. They can't say whether changing a sensor would actually help. A variable can correlate strongly with failure and do nothing when you change it, and the reverse. CausalTwin answers: *"lowering X by N% is predicted to cut failure risk from A% to B%, while changing Z does nothing."*
+
+
+
+## What it does
 
 
 
@@ -50,7 +50,7 @@ Most ML models say \*"failure probability is 91%"\*. They can't say whether chan
 
 
 
-\## Architecture
+## Architecture
 
 
 
@@ -74,35 +74,35 @@ data ──> causal discovery (PC + background knowledge) ──> structural mod
 
 
 
-\## Results
+## Results
 
 
 
-\*\*1. Simulated plant (known ground truth)\*\* (`python causaltwin.py`)
+**1. Simulated plant (known ground truth)** (`python causaltwin.py`)
 
-\- Recovered all 9 true causal edges with 0 spurious and 0 missed.
+- Recovered all 9 true causal edges with 0 spurious and 0 missed.
 
-\- Flagged the vibration sensor as correlated with failure but causally irrelevant (0.0% effect when intervened on).
+- Flagged the vibration sensor as correlated with failure but causally irrelevant (0.0% effect when intervened on).
 
-\- Recommended fix predicted 91% to 30% failure risk. Replaying it in the hidden plant gave 93% to 34%.
+- Recommended fix predicted 91% to 30% failure risk. Replaying it in the hidden plant gave 93% to 34%.
 
-\- Detected a new causal path (load to vibration) when the plant's behavior changed mid-stream.
-
-
-
-\*\*2. Real dataset: AI4I 2020 Predictive Maintenance (UCI)\*\* (`python real\_data.py`)
-
-\- Failure model hold-out ROC-AUC: \*\*0.974\*\*.
-
-\- Tool wear correlates with failure at only 0.10, yet intervening on it changes risk by about 91%. Torque is similar (0.19 correlation, about 91% effect).
-
-\- Example incident: failure risk \*\*92% to 5%\*\* (90% range 1% to 8%) by servicing the tool earlier.
-
-\- Validation on 40 held-out real failures: a fix was found for \*\*40/40\*\*, and \*\*32/40 (80%)\*\* of those fixes also clear every failure rule documented by the dataset authors.
+- Detected a new causal path (load to vibration) when the plant's behavior changed mid-stream.
 
 
 
-\## Run it
+**2. Real dataset: AI4I 2020 Predictive Maintenance (UCI)** (`python real_data.py`)
+
+- Failure model hold-out ROC-AUC: **0.974**.
+
+- Tool wear correlates with failure at only 0.10, yet intervening on it changes risk by about 91%. Torque is similar (0.19 correlation, about 91% effect).
+
+- Example incident: failure risk **92% to 5%** (90% range 1% to 8%) by servicing the tool earlier.
+
+- Validation on 40 held-out real failures: a fix was found for **40/40**, and **32/40 (80%)** of those fixes also clear every failure rule documented by the dataset authors.
+
+
+
+## Run it
 
 
 
@@ -110,13 +110,13 @@ data ──> causal discovery (PC + background knowledge) ──> structural mod
 
 python -m venv venv
 
-venv\\Scripts\\activate
+venv\Scripts\activate
 
 pip install -r requirements.txt
 
 python causaltwin.py          # simulated plant demo
 
-python real\_data.py           # real dataset demo
+python real_data.py           # real dataset demo
 
 streamlit run app.py          # interactive dashboard
 
@@ -124,29 +124,29 @@ streamlit run app.py          # interactive dashboard
 
 
 
-\## Limitations
+## Limitations
 
 
 
-\- The simulated plant is linear-Gaussian, and discovery tests can fail when variables are near-deterministic copies of each other. AI4I is also a synthetic dataset, built to resemble industrial data.
+- The simulated plant is linear-Gaussian, and discovery tests can fail when variables are near-deterministic copies of each other. AI4I is also a synthetic dataset, built to resemble industrial data.
 
-\- The real-data run has no logged experiments, so edge directions rely on plant knowledge (which variables can cause which).
+- The real-data run has no logged experiments, so edge directions rely on plant knowledge (which variables can cause which).
 
-\- Tool wear is cumulative, so "reduce tool wear" means servicing or replacing the tool earlier.
+- Tool wear is cumulative, so "reduce tool wear" means servicing or replacing the tool earlier.
 
-\- Recommendations are model predictions. They need review by an engineer before being applied to equipment.
-
-
-
-\## Files
+- Recommendations are model predictions. They need review by an engineer before being applied to equipment.
 
 
 
-`causaltwin.py` engine and simulated demo | `real\_data.py` real-data adapter | `app.py` dashboard | `data/ai4i2020.csv` dataset | `docs/` screenshots and run outputs
+## Files
 
 
 
-\## Credits
+`causaltwin.py` engine and simulated demo | `real_data.py` real-data adapter | `app.py` dashboard | `data/ai4i2020.csv` dataset | `docs/` screenshots and run outputs
+
+
+
+## Credits
 
 
 
