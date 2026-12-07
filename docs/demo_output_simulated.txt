@@ -1,0 +1,52 @@
+==========================================================================
+CausalTwin demo: bearing-failure risk in a simulated plant
+==========================================================================
+
+[1] Discovered causal graph  (vs hidden ground truth: 9 correct, 0 spurious, 0 missed)
+  ambient -> coolant         stability 100%
+  ambient -> bearing_temp    stability 100%
+  load -> bearing_temp       stability 100%
+  coolant -> bearing_temp    stability 100%
+  lubricant -> wear          stability 100%
+  bearing_temp -> wear       stability 78%
+  bearing_temp -> risk       stability 100%
+  wear -> vibration          stability 100%
+  wear -> risk               stability 95%
+
+[2] Live state: ambient=36.0, load=76.0, coolant=10.0, lubricant=64.0, bearing_temp=92.1, wear=38.4, vibration=6.2
+    Predicted failure probability: 91%
+
+[3] Correlation vs causation (risk drop if the variable is lowered by 1 std-dev)
+    variable       corr w/ risk   causal effect
+    ambient               -0.41          -3.1%
+    load                   0.63           7.2%
+    coolant               -0.57          -5.7%
+    lubricant             -0.25          -1.8%
+    bearing_temp           0.91          11.7%
+    wear                   0.90           5.5%
+    vibration              0.58           0.0%
+    -> vibration looks like the best predictor, but intervening on it does nothing.
+
+[4] What-if simulator
+    do(vibration = 5.0):  91% -> 91%
+    do(coolant = 12.0):  91% -> 79%
+    do(lubricant = 80.0):  91% -> 84%
+
+[5] Recommendation: cheapest intervention reaching P(failure) <= 30% (cost in operating std-devs)
+    cost  3.0 sd  coolant +60.0% (to 16.0) + load -2.5% (to 74.1)
+               predicted risk drop 62%  [90% CI 29%..62%]
+    cost  3.5 sd  coolant +60.0% (to 16.0) + lubricant +7.5% (to 68.8)
+               predicted risk drop 62%  [90% CI 31%..63%]
+    cost  4.8 sd  load -50.0% (to 38.0)
+               predicted risk drop 62%  [90% CI 29%..63%]
+    cost  5.0 sd  load -50.0% (to 38.0) + lubricant +2.5% (to 65.6)
+               predicted risk drop 64%  [90% CI 31%..64%]
+
+    ==> RECOMMENDED: coolant +60.0%, load -2.5%  (failure probability 91% -> 30%)
+    Ground-truth plant (mean over noise): 93% -> 34%
+
+[6] Dynamic graph: sliding 2000-row window; a new mechanical path load -> vibration starts at t=2000
+    window ending t=2000: 8 edges, baseline
+    window ending t=3000: 9 edges, added ['load -> vibration']  removed []
+    window ending t=4000: 9 edges, no change
+    window ending t=5000: 9 edges, no change

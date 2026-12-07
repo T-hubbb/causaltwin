@@ -1,0 +1,37 @@
+============================================================================
+CausalTwin on AI4I 2020 (10000 rows, failure rate 3.4%)
+============================================================================
+
+[1] Discovered causal graph (continuous layer, tiers as background knowledge)
+          air temp -> process temp     stability 100%
+            torque -> rotational speed stability 100%
+  Parents of FAILURE (held-out permutation importance, non-linear):
+            air temp  importance +0.1296  PARENT
+              torque  importance +0.0775  PARENT
+    rotational speed  importance +0.0763  PARENT
+        process temp  importance +0.0644  PARENT
+           tool wear  importance +0.0561  PARENT
+     product quality  importance +0.0030  PARENT
+  Failure model hold-out ROC-AUC: 0.974
+
+[2] Live incident: air temp=299.1, tool wear=203.0, torque=56.3, process temp=310.0, rotational speed=1367.0
+    Predicted failure probability: 92%   (documented rules triggered: ['OSF(overstrain)', 'TWF(tool-wear zone)'])
+
+[3] Correlation vs causal effect (best risk drop from moving it 1 std-dev either way)
+    variable           corr w/ failure  causal effect
+    air temp                      0.09         15.3%
+    tool wear                     0.10         91.6%
+    torque                        0.19         91.1%
+    process temp                  0.04          0.8%
+    rotational speed             -0.05         31.5%
+
+[4] Recommendation: cheapest intervention reaching P(failure) <= 10%
+    cost  0.3 sd  tool wear -10% (to 183)
+               failure 92% -> 5%   [90% range 1%..8%]   documented rules after: none
+    cost  0.4 sd  torque -5% (to 53) + tool wear -5% (to 193)
+               failure 92% -> 0%   [90% range 0%..1%]   documented rules after: none
+    cost  0.5 sd  rotational speed +5% (to 1435) + tool wear -5% (to 193)
+               failure 92% -> 2%   [90% range 0%..4%]   documented rules after: none
+
+[5] Validation on 40 held-out real failures
+    twin found an in-limits fix for 40/40; 32/40 of those fixes also clear every documented failure rule
